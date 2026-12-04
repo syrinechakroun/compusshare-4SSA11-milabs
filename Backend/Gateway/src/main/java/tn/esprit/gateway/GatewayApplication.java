@@ -25,6 +25,13 @@ public class GatewayApplication {
                 .route("exchange-docs", r -> r.path("/exchange/**")
                         .filters(f -> f.stripPrefix(1))
                         .uri("lb://exchange"))
+                // Credit & Payment API
+                .route("credit-payment-api", r -> r.path("/api/wallets/**", "/api/subscriptions/**", "/api/payments/**")
+                        .uri("lb://credit-payment"))
+                // Credit & Payment docs (used by Swagger)
+                .route("credit-payment-docs", r -> r.path("/credit-payment/**")
+                        .filters(f -> f.stripPrefix(1))
+                        .uri("lb://credit-payment"))
                 // Same pattern for the other services, for example:
                 // .route("user-api", r -> r.path("/api/users/**").uri("lb://user-service"))
                 .build();
